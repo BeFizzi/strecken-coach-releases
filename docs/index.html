@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strecken-Coach · Dein Renningenieur für Assetto Corsa EVO, ACC und AC</title>
+<meta name="description" content="Kostenloser Fahr-Coach für Assetto Corsa EVO, Assetto Corsa Competizione und Assetto Corsa: Bremsansagen, Streckenkarte, HUD über dem Spiel, Rundenanalyse, Lenkrad-Hilfe und Setup-Austausch.">
+<meta property="og:title" content="Strecken-Coach">
+<meta property="og:description" content="Neue Strecke, keine Ahnung wo die Kurven kommen? Der Coach sagt dir rechtzeitig, wann du bremsen musst.">
+<meta property="og:image" content="img/uebersicht.png">
+<link rel="icon" href="img/logo.png">
+<style>
+  :root { --red: #ff2e3e; --red2: #ff5a2a; --bg: #0b0c0e; --card: #15161a; --line: #26282d; --text: #f4f5f7; --muted: #a3a7b0; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(11,12,14,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; gap: 14px; height: 64px; }
+  header img { width: 36px; height: 36px; border-radius: 8px; }
+  .brand { font-weight: 800; font-style: italic; letter-spacing: .5px; font-size: 20px; }
+  .brand b { color: var(--red); }
+  nav { margin-left: auto; display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+  nav a { text-decoration: none; } nav a:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; font-weight: 700; text-decoration: none; color: #fff;
+         background: linear-gradient(90deg, var(--red), var(--red2)); transform: skewX(-12deg); border-radius: 3px; box-shadow: 0 0 28px rgba(255,46,62,.45); }
+  .btn > span { transform: skewX(12deg); display: inline-block; }
+  .btn:hover { box-shadow: 0 0 40px rgba(255,46,62,.8); }
+  .btn.ghost { background: transparent; border: 1px solid #454950; box-shadow: none; }
+  .hero { position: relative; overflow: hidden; padding: 84px 0 40px; background:
+          radial-gradient(900px 420px at 80% 0%, rgba(255,46,62,.22), transparent 60%),
+          repeating-linear-gradient(135deg, #0e0f12 0 6px, #0b0c0e 6px 12px); }
+  .hero h1 { font-size: clamp(36px, 5.4vw, 64px); line-height: 1.05; margin: 0 0 18px; font-style: italic; font-weight: 800; letter-spacing: -.5px; }
+  .hero h1 em { color: var(--red); font-style: italic; }
+  .hero p.lead { font-size: 19px; color: #d0d3d8; max-width: 620px; margin: 0 0 30px; }
+  .ctas { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .small { font-size: 13px; color: var(--muted); }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 0; }
+  .chip { border: 1px solid #3a2a2e; background: #1a1215; color: #ffb3ba; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 3px; }
+  .shot { margin-top: 48px; border-radius: 8px; border: 1px solid var(--line); border-top: 3px solid var(--red); box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(255,46,62,.12); width: 100%; display: block; }
+  .flag { height: 8px; margin: 18px 0 0; width: 220px; background: repeating-conic-gradient(#f4f5f7 0 25%, #111 0 50%) 0 0 / 8px 8px; transform: skewX(-12deg);
+          -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent); mask-image: linear-gradient(90deg, #000 50%, transparent); }
+  section { padding: 80px 0; border-top: 1px solid #16171a; }
+  h2 { font-size: 34px; margin: 0 0 10px; font-style: italic; font-weight: 800; }
+  .kicker { color: var(--red); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; }
+  .sub { color: var(--muted); max-width: 680px; margin: 0 0 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .card { background: linear-gradient(#18191d, #101114); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 6px; padding: 22px; }
+  .card h3 { margin: 6px 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .ico { font-size: 26px; }
+  .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: center; }
+  .split.rev { grid-template-columns: 1.25fr 1fr; }
+  .split img { width: 100%; border-radius: 8px; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0,0,0,.55); }
+  ul.ticks { list-style: none; padding: 0; margin: 18px 0 0; }
+  ul.ticks li { padding: 6px 0 6px 28px; position: relative; color: #d0d3d8; }
+  ul.ticks li::before { content: ""; position: absolute; left: 0; top: 13px; width: 14px; height: 8px; background: var(--red); transform: skewX(-12deg); }
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 22px; }
+  .step::before { counter-increment: s; content: counter(s); display: inline-block; font-weight: 800; font-style: italic; font-size: 28px; color: var(--red); margin-bottom: 6px; }
+  .roadmap .card { border-top-color: #4a4e55; }
+  .roadmap .card .tag { font-size: 12px; color: #ffb3ba; font-weight: 700; }
+  .cta { text-align: center; background: radial-gradient(700px 300px at 50% 0%, rgba(255,46,62,.25), transparent 70%); }
+  footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 860px) { .split, .split.rev { grid-template-columns: 1fr; } nav { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="img/logo.png" alt="">
+    <div class="brand">STRECKEN <b>COACH</b></div>
+    <nav><a href="#funktionen">Funktionen</a><a href="#analyse">Analyse</a><a href="#lenkrad">Lenkrad</a><a href="#start">Loslegen</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Kostenlos · für Windows</div>
+    <h1>Neue Strecke?<br>Dein Coach sagt dir, <em>wann du bremsen musst.</em></h1>
+    <p class="lead">Strecken-Coach fährt mit dir in Assetto Corsa EVO, Assetto Corsa Competizione und Assetto Corsa. Er lernt jede Strecke, sagt Kurven und Bremspunkte rechtzeitig an und zeigt dir nach der Runde, wo deine Zeit liegt.</p>
+    <div class="ctas">
+      <a class="btn" href="https://github.com/BeFizzi/strecken-coach-releases/releases/latest"><span>⬇ Jetzt herunterladen</span></a>
+      <a class="btn ghost" href="#funktionen"><span>Was er kann</span></a>
+    </div>
+    <p class="small" style="margin-top:14px">Windows 10/11 · keine Adminrechte · aktualisiert sich selbst</p>
+    <div class="chips"><span class="chip">AC EVO</span><span class="chip">ACC</span><span class="chip">Assetto Corsa</span><span class="chip">Nordschleife &amp; Touristenfahrten</span><span class="chip">Deutsch</span></div>
+    <div class="flag"></div>
+    <img class="shot" src="img/uebersicht.png" alt="Übersicht mit Streckenkarte, nächster Kurve, Rundenzeiten und Fahrzeugdaten">
+  </div>
+</div>
+
+<section id="funktionen">
+  <div class="wrap">
+    <div class="kicker">Funktionen</div>
+    <h2>Alles, was ein Einsteiger braucht.</h2>
+    <p class="sub">Kein Setup-Wissen, keine Streckenkenntnis nötig. Starten, losfahren, besser werden.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🔊</div><h3>Bremsansagen</h3><p>„Achtung … Bremsen!“ genau so früh, dass du reagieren kannst. Dazu Kurvenrichtung, Spotter und Abstände. Alles einzeln schaltbar.</p></div>
+      <div class="card"><div class="ico">🗺️</div><h3>Streckenkarte</h3><p>Die Karte entsteht aus deiner Fahrlinie: Kurven nummeriert, Sektoren farbig nach schneller oder langsamer, dein Auto live.</p></div>
+      <div class="card"><div class="ico">🖥️</div><h3>HUD über dem Spiel</h3><p>Nächste Kurve, Bremspunkt und Pedalweg direkt über dem Spielbild, in vier Größen, wo du willst.</p></div>
+      <div class="card"><div class="ico">⏱️</div><h3>Zeiten &amp; Analyse</h3><p>Jede Runde wird gespeichert. Sektorzeiten, Idealrunde, Zeitverlauf Meter für Meter und wo du am meisten holst.</p></div>
+      <div class="card"><div class="ico">🛞</div><h3>Fahrzeugdaten</h3><p>Reifen- und Bremsentemperaturen farbig, Reifendruck, Sprit und wie viele Runden er noch reicht.</p></div>
+      <div class="card"><div class="ico">🎮</div><h3>Lenkrad-Hilfe</h3><p>Erkennt Logitech, Thrustmaster, Fanatec, MOZA und mehr. Live-Test, Startwerte für Force Feedback und eine Tastenbelegung für alle Spiele.</p></div>
+      <div class="card"><div class="ico">🔧</div><h3>Setups teilen</h3><p>Setups einzeln speichern und per Discord oder WhatsApp schicken. Beim Freund landen sie mit einem Klick im richtigen Ordner.</p></div>
+      <div class="card"><div class="ico">🔄</div><h3>Updates automatisch</h3><p>Neue Versionen kommen von selbst: geprüft und beim Schließen installiert.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="analyse">
+  <div class="wrap split">
+    <div>
+      <div class="kicker">Zeiten &amp; Analyse</div>
+      <h2>Sieh genau, wo die Zeit liegt.</h2>
+      <p class="sub" style="margin-bottom:0">Alle Strecken mit Bestzeit und Idealzeit auf einen Blick. Ein Klick zeigt jede Runde im Detail.</p>
+      <ul class="ticks">
+        <li>Sektoren zwischen Kurvengruppen, z. B. „S3 · T6–T10“</li>
+        <li>Idealrunde aus deinen besten Sektoren</li>
+        <li>Tempo, Gas und Bremse im Vergleich zur Bestrunde</li>
+        <li>Getrennt für jedes Auto, auch Touristenfahrten von Schranke zu Schranke</li>
+      </ul>
+    </div>
+    <img src="img/analyse.png" alt="Zeiten und Analyse">
+  </div>
+</section>
+
+<section id="lenkrad">
+  <div class="wrap split rev">
+    <img src="img/lenkrad.png" alt="Lenkrad-Seite mit Startwerten und Standard-Tasten">
+    <div>
+      <div class="kicker">Lenkrad</div>
+      <h2>Lenkrad einstecken, richtig einstellen.</h2>
+      <p class="sub" style="margin-bottom:0">Schluss mit Rätseln über Force Feedback.</p>
+      <ul class="ticks">
+        <li>Automatische Erkennung von Lenkrad, Pedalen und Controller</li>
+        <li>Live-Test aller Achsen und Tasten</li>
+        <li>Startwerte je Lenkrad für EVO, ACC und AC</li>
+        <li>Werte in ACC und AC mit einem Klick setzen, mit Sicherung</li>
+        <li>Belegungen und EVO-Presets mit Freunden teilen</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <div class="kicker">Setups</div>
+      <h2>Das schnelle Setup vom Kumpel? Ein Klick.</h2>
+      <ul class="ticks">
+        <li>Alle Setups aus EVO, ACC und AC in einer Liste</li>
+        <li>Auswählen, speichern, verschicken, ganz ohne ZIP</li>
+        <li>Import per Ziehen ins Fenster, Doppeltes wird erkannt</li>
+        <li>Auf Wunsch mit Strecke und Rundenzeiten</li>
+      </ul>
+    </div>
+    <img src="img/setups.png" alt="Setups teilen">
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="kicker">Loslegen</div>
+    <h2>In zwei Minuten auf der Strecke.</h2>
+    <div class="steps" style="margin-top:30px">
+      <div class="step"><h3>Herunterladen</h3><p class="small">Unter <a href="https://github.com/BeFizzi/strecken-coach-releases/releases/latest">Releases</a> die Datei <b>Strecken-Coach-Setup.exe</b> laden.</p></div>
+      <div class="step"><h3>Installieren</h3><p class="small">Doppelklick → Installieren. Bei „Unbekannter Herausgeber“: Weitere Informationen → Trotzdem ausführen.</p></div>
+      <div class="step"><h3>Spiel starten</h3><p class="small">EVO, ACC oder AC starten und losfahren. Der Coach verbindet sich von selbst.</p></div>
+      <div class="step"><h3>Besser werden</h3><p class="small">Ansagen hören, Runden vergleichen, Zeit finden.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="roadmap">
+  <div class="wrap">
+    <div class="kicker">Was als Nächstes kommt</div>
+    <h2>Geplant</h2>
+    <p class="sub">Ideen, an denen wir arbeiten. Noch nicht im Programm.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">GEPLANT</span><h3>Bestenlisten</h3><p>Bestzeiten von Freunden und allen Fahrern pro Strecke und Auto, mit freigegebenen Setups zum Übernehmen.</p></div>
+      <div class="card"><span class="tag">GEPLANT</span><h3>Profil &amp; Abzeichen</h3><p>Level, Rahmen und Abzeichen für Meilensteine, dazu tägliche Aufgaben.</p></div>
+      <div class="card"><span class="tag">GEPLANT</span><h3>Rennstrategie</h3><p>Regen erkennen, Reifen- und Spritplan vorschlagen, bevor du an die Box fährst.</p></div>
+      <div class="card"><span class="tag">ZUKUNFT</span><h3>Ligen</h3><p>Mit Qualifikationszeiten in Ligen einsteigen und sich hocharbeiten.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Bereit für die erste Runde?</h2>
+    <p class="sub" style="margin:10px auto 30px">Kostenlos. Ohne Konto. Ohne Werbung.</p>
+    <a class="btn" href="https://github.com/BeFizzi/strecken-coach-releases/releases/latest"><span>⬇ Strecken-Coach herunterladen</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Strecken-Coach ist ein Fan-Projekt und steht in keiner Verbindung zu Kunos Simulazioni oder 505 Games. Assetto Corsa, Assetto Corsa Competizione und Assetto Corsa EVO sind Marken ihrer Inhaber. Der Coach liest die offiziellen Telemetrie-Daten der Spiele und verändert nichts am Spiel selbst. Steuerungsdateien schreibt er nur auf deinen Klick, immer mit Sicherung.
+  </div>
+</footer>
+</body>
+</html>

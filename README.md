@@ -1,6 +1,10 @@
 # Strecken-Coach · Download
 
-Fahr-Coach für Assetto Corsa EVO, Assetto Corsa und ACC: Bremsansagen, Kurvenvorschau, Karte, HUD über dem Spiel, Rundenanalyse und Setup-Austausch.
+Kostenloser Fahr-Coach für Assetto Corsa EVO, Assetto Corsa und ACC: Bremsansagen, Streckenkarte, HUD über dem Spiel, Rundenanalyse, Fahrzeugdaten, Lenkrad-Hilfe und Setup-Austausch.
+
+**[→ Zur Projektseite](https://befizzi.github.io/strecken-coach-releases/)** · **[⬇ Download](../../releases/latest)**
+
+![Strecken-Coach Übersicht](docs/img/uebersicht.png)
 
 ## Installieren
 
